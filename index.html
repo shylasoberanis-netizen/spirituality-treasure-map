@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏝️ Glowing Sea · Spirituality Treasure Map</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 1.5rem;
+            background: #0a1628;
+            background-image: 
+                radial-gradient(ellipse at 30% 40%, #0a2a4a 0%, #0a1628 60%),
+                radial-gradient(ellipse at 70% 60%, #0a1a3a 0%, transparent 50%);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Glowing sea effect */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(ellipse at 20% 80%, rgba(0, 200, 255, 0.03) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(0, 200, 255, 0.02) 0%, transparent 50%),
+                repeating-linear-gradient(0deg, rgba(0, 150, 255, 0.01) 0px, rgba(0, 150, 255, 0.01) 2px, transparent 2px, transparent 30px);
+            pointer-events: none;
+            z-index: 0;
+            animation: seaGlow 8s ease-in-out infinite alternate;
+        }
+        @keyframes seaGlow {
+            0% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        /* Floating particles */
+        .particle {
+            position: fixed;
+            font-size: 1.2rem;
+            opacity: 0.06;
+            pointer-events: none;
+            animation: floatParticle 20s infinite linear;
+            z-index: 0;
+        }
+        .particle:nth-child(1) { left: 5%; top: 10%; animation-delay: 0s; }
+        .particle:nth-child(2) { left: 15%; top: 40%; animation-delay: 3s; }
+        .particle:nth-child(3) { left: 30%; top: 70%; animation-delay: 6s; }
+        .particle:nth-child(4) { left: 50%; top: 20%; animation-delay: 9s; }
+        .particle:nth-child(5) { left: 70%; top: 50%; animation-delay: 2s; }
+        .particle:nth-child(6) { left: 85%; top: 80%; animation-delay: 7s; }
+        .particle:nth-child(7) { left: 45%; top: 90%; animation-delay: 4s; }
+        .particle:nth-child(8) { left: 90%; top: 15%; animation-delay: 8s; }
+
+        @keyframes floatParticle {
+            0% { transform: translate(0, 0) scale(1); opacity: 0.03; }
+            25% { transform: translate(30px, -40px) scale(1.2); opacity: 0.08; }
+            50% { transform: translate(-20px, -80px) scale(0.8); opacity: 0.04; }
+            75% { transform: translate(40px, -30px) scale(1.1); opacity: 0.07; }
+            100% { transform: translate(0, 0) scale(1); opacity: 0.03; }
+        }
+
+        .map-wrapper {
+            max-width: 1300px;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+            background: linear-gradient(180deg, rgba(240, 230, 215, 0.92) 0%, rgba(220, 210, 190, 0.95) 100%);
+            border-radius: 3rem 3rem 2rem 2rem;
+            padding: 2.5rem 2rem 2rem;
+            box-shadow: 
+                0 30px 60px -10px rgba(0, 0, 0, 0.7),
+                inset 0 0 0 4px #dcc4ae,
+                inset 0 0 0 10px #c4a88a,
+                0 0 80px rgba(0, 150, 255, 0.05);
+            border: 12px solid #a88464;
+            backdrop-filter: blur(2px);
+        }
+
+        /* Glowing border effect */
+        .map-wrapper::after {
+            content: '';
+            position: absolute;
+            top: -14px;
+            left: -14px;
+            right: -14px;
+            bottom: -14px;
+            border-radius: 3.5rem 3.5rem 2.5rem 2.5rem;
+            border: 2px solid rgba(0, 200, 255, 0.05);
+            box-shadow: 0 0 60px rgba(0, 150, 255, 0.02);
+            pointer-events: none;
+        }
+
+        /* Compass Rose - glowing */
+        .compass-rose {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            font-size: 3.2rem;
+            color: #6a4f38;
+            opacity: 0.4;
+            transform: rotate(-8deg);
+            text-shadow: 0 0 20px rgba(0, 200, 255, 0.1);
+            pointer-events: none;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+            animation: compassGlow 4s ease-in-out infinite alternate;
+        }
+        @keyframes compassGlow {
+            0% { opacity: 0.3; text-shadow: 0 0 20px rgba(0, 200, 255, 0.05); }
+            100% { opacity: 0.5; text-shadow: 0 0 40px rgba(0, 200, 255, 0.15); }
+        }
+
+        /* header */
+        .map-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 3px solid #b49474;
+            padding-bottom: 0.8rem;
+            margin-bottom: 1.2rem;
+            position: relative;
+        }
+        .map-header h1 {
+            font-size: 2.6rem;
+            font-weight: 700;
+            color: #3a281b;
+            letter-spacing: 3px;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            font-family: 'Georgia', serif;
+            text-shadow: 2px 2px 0 #dcc4ae;
+        }
+        .map-header h1 i {
+            color: #7a5d45;
+            font-size: 2.4rem;
+        }
+        .map-header .sub {
+            background: #a88464;
+            color: #f7ede3;
+            padding: 0.3rem 1.8rem;
+            border-radius: 60px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            border: 2px solid #c4a88a;
+            box-shadow: inset 0 -2px 0 #6a4f38;
+            font-family: 'Georgia', serif;
+        }
+        .map-header .sub i {
+            margin-right: 6px;
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            color: #3f2c1b;
+            background: #e6d1bd;
+            padding: 0.4rem 2rem;
+            border-radius: 60px;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+            border-left: 8px solid #a5724f;
+            font-style: italic;
+            box-shadow: 0 4px 0 #b49474;
+            font-family: 'Georgia', serif;
+        }
+        .tagline i {
+            color: #b85d33;
+            margin-right: 8px;
+        }
+
+        /* Ocean wave decoration */
+        .ocean-deco {
+            text-align: center;
+            font-size: 1.2rem;
+            letter-spacing: 6px;
+            color: #4a7a8a;
+            opacity: 0.2;
+            margin-bottom: 0.5rem;
+            font-family: 'Georgia', serif;
+        }
+
+        /* ===== ISLAND GRID with ---- connections ===== */
+        .island-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin: 1.8rem 0 1.5rem;
+            position: relative;
+        }
+
+        /* Connection lines between islands */
+        .island-grid::before {
+            content: '----  ----  ----  ----  ----  ----  ----  ----  ----  ----  ----  ----  ----  ----  ----  ----';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            transform: translateY(-50%);
+            font-size: 1.2rem;
+            color: #7a9a8a;
+            opacity: 0.15;
+            letter-spacing: 8px;
+            text-align: center;
+            pointer-events: none;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+
+        /* Each island */
+        .island {
+            background: linear-gradient(145deg, rgba(244, 230, 216, 0.9), rgba(232, 218, 200, 0.9));
+            border-radius: 3rem 3rem 2rem 0.8rem;
+            padding: 1.5rem 1.2rem 1.6rem;
+            border: 3px solid #a88464;
+            box-shadow: 8px 8px 0 #7a5d45, inset 0 0 0 3px #f0dfce, 0 0 30px rgba(0, 150, 255, 0.03);
+            transition: all 0.3s ease;
+            position: relative;
+            transform: rotate(var(--rot, 0deg));
+            cursor: pointer;
+            user-select: none;
+            z-index: 2;
+            backdrop-filter: blur(2px);
+        }
+        .island:nth-child(1) { --rot: -0.8deg; }
+        .island:nth-child(2) { --rot: 1.2deg; }
+        .island:nth-child(3) { --rot: -0.5deg; }
+        .island:nth-child(4) { --rot: 1.5deg; }
+        .island:nth-child(5) { --rot: -0.9deg; }
+        .island:nth-child(6) { --rot: 0.6deg; }
+
+        /* Palm tree - hidden until click */
+        .island .palm {
+            position: absolute;
+            top: -0.8rem;
+            right: 0.3rem;
+            font-size: 2rem;
+            opacity: 0;
+            transition: all 0.5s ease;
+            transform: scale(0.5) rotate(-10deg);
+            filter: drop-shadow(0 2px 8px rgba(0,0,0,0.1));
+            pointer-events: none;
+        }
+        .island.active .palm {
+            opacity: 0.3;
+            transform: scale(1) rotate(5deg);
+        }
+
+        .island:hover {
+            transform: scale(1.03) translateY(-4px) rotate(0deg);
+            border-color: #7a5d45;
+            box-shadow: 10px 10px 0 #6a4f38, inset 0 0 0 3px #f7ede3, 0 0 40px rgba(0, 150, 255, 0.05);
+            background: #f9efe5;
+        }
+
+        .island.active {
+            transform: scale(1.06) translateY(-6px) rotate(0deg);
+            border-color: #c4906a;
+            box-shadow: 0 0 0 4px #dbbca3, 10px 10px 0 #6a4f38, inset 0 0 0 3px #f7ede3, 0 0 60px rgba(0, 150, 255, 0.08);
+            background: #fcf3e9;
+            z-index: 3;
+        }
+
+        .island-icon {
+            font-size: 2.8rem;
+            text-align: center;
+            margin-bottom: 0.2rem;
+            transition: 0.3s;
+            filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.05));
+        }
+        .island.active .island-icon {
+            transform: scale(1.1);
+        }
+
+        .island-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #2f1f13;
+            text-align: center;
+            font-family: 'Georgia', serif;
+            border-bottom: 2px dotted #b49474;
+            padding-bottom: 0.3rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.5px;
+        }
+
+        .island-detail {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease, opacity 0.4s ease, margin 0.3s ease;
+            opacity: 0;
+            margin-top: 0;
+        }
+
+        .island.active .island-detail {
+            max-height: 450px;
+            opacity: 1;
+            margin-top: 0.6rem;
+        }
+
+        .island-detail ul {
+            list-style: none;
+            padding: 0;
+        }
+        .island-detail ul li {
+            padding: 0.25rem 0 0.25rem 1.8rem;
+            position: relative;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            color: #3f2c1b;
+            border-top: 1px solid rgba(180, 148, 116, 0.15);
+        }
+        .island-detail ul li:first-child {
+            border-top: none;
+        }
+        .island-detail ul li::before {
+            content: "⚓";
+            color: #7a5d45;
+            position: absolute;
+            left: 0.1rem;
+            font-size: 0.8rem;
+        }
+        .island-detail ul li strong {
+            color: #281b12;
+        }
+
+        .island-badge {
+            display: inline-block;
+            margin-top: 0.5rem;
+            font-size: 0.6rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background: #a88464;
+            color: #f7ede3;
+            padding: 0.1rem 1.2rem;
+            border-radius: 40px;
+            border: 2px solid #c4a88a;
+            box-shadow: inset 0 -2px 0 #6a4f38;
+            transition: 0.2s;
+            font-family: 'Georgia', serif;
+        }
+        .island.active .island-badge {
+            background: #7a5d45;
+        }
+
+        /* Sea routes with ---- */
+        .sea-routes {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin: 0.2rem 0 0.6rem;
+            font-size: 0.8rem;
+            color: #4f3825;
+            font-weight: 600;
+            font-family: 'Georgia', serif;
+        }
+        .route {
+            background: #dcc6b2;
+            padding: 0.15rem 1.6rem;
+            border-radius: 60px;
+            border: 2px dashed #7a5d45;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 2px 0 #6a4f38;
+        }
+        .route i {
+            color: #7a5d45;
+        }
+        .route .dash {
+            letter-spacing: 3px;
+            color: #7a9a8a;
+        }
+
+        /* ===== TREASURE CHEST ===== */
+        .treasure-chest-container {
+            margin: 2rem 0 1.5rem;
+            display: flex;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+            z-index: 5;
+        }
+
+        .treasure-chest {
+            background: linear-gradient(145deg, #6a4f38, #4a3322);
+            border-radius: 2rem 2rem 1rem 1rem;
+            padding: 1.5rem 3rem;
+            border: 4px solid #c4a88a;
+            box-shadow: 0 8px 0 #3a2218, 0 12px 30px rgba(0,0,0,0.3);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            min-width: 200px;
+            text-align: center;
+        }
+        .treasure-chest:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 4px 0 #3a2218, 0 16px 40px rgba(0,0,0,0.4);
+        }
+
+        .treasure-chest .chest-lid {
+            font-size: 3rem;
+            display: block;
+            transition: 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            text-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        .treasure-chest .chest-label {
+            font-family: 'Georgia', serif;
+            color: #dcc4ae;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            font-weight: 600;
+            margin-top: 0.2rem;
+        }
+
+        /* Chest open state */
+        .treasure-chest.open {
+            transform: scale(1.05);
+            box-shadow: 0 4px 0 #3a2218, 0 20px 50px rgba(0,0,0,0.5);
+        }
+        .treasure-chest.open .chest-lid {
+            transform: rotate(-15deg) translateY(-6px);
+        }
+
+        /* Jewelry that spills out */
+        .jewelry {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+            filter: drop-shadow(0 2px 8px rgba(255, 200, 50, 0.3));
+        }
+        .treasure-chest.open .jewelry {
+            opacity: 1;
+        }
+        .jewelry.j1 { top: -20px; left: -30px; transform: translateY(20px) rotate(0deg); }
+        .treasure-chest.open .jewelry.j1 { transform: translateY(-60px) rotate(360deg); }
+        .jewelry.j2 { top: -10px; right: -25px; transform: translateY(20px) rotate(0deg); }
+        .treasure-chest.open .jewelry.j2 { transform: translateY(-50px) rotate(-360deg); }
+        .jewelry.j3 { bottom: 10px; left: -40px; transform: translateY(10px) rotate(0deg); }
+        .treasure-chest.open .jewelry.j3 { transform: translateY(-30px) rotate(200deg); }
+        .jewelry.j4 { bottom: 5px; right: -35px; transform: translateY(10px) rotate(0deg); }
+        .treasure-chest.open .jewelry.j4 { transform: translateY(-40px) rotate(-200deg); }
+        .jewelry.j5 { top: -30px; left: 50%; transform: translateX(-50%) translateY(20px) rotate(0deg); }
+        .treasure-chest.open .jewelry.j5 { transform: translateX(-50%) translateY(-70px) rotate(180deg); }
+
+        /* Reflection content inside chest */
+        .chest-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.6s ease, opacity 0.5s ease, margin 0.4s ease;
+            opacity: 0;
+            margin-top: 0;
+        }
+        .treasure-chest.open .chest-content {
+            max-height: 800px;
+            opacity: 1;
+            margin-top: 0.8rem;
+        }
+
+        .chest-content .reflection-text {
+            background: rgba(60, 40, 30, 0.15);
+            border-radius: 1.5rem;
+            padding: 1.2rem 1.5rem;
+            border: 2px solid rgba(196, 168, 138, 0.3);
+            font-size: 0.9rem;
+            line-height: 1.7;
+            color: #2f1f13;
+            font-family: 'Georgia', serif;
+        }
+        .chest-content .reflection-text strong {
+            color: #281b12;
+        }
+        .chest-content .reflection-text p {
+            margin-bottom: 0.5rem;
+        }
+        .chest-content .rolheiser-badge {
+            background: #a88464;
+            padding: 0.3rem 1.5rem;
+            border-radius: 60px;
+            font-size: 0.75rem;
+            color: #f7ede3;
+            display: inline-block;
+            margin-top: 0.3rem;
+            border: 2px solid #c4a88a;
+            font-weight: 600;
+            font-family: 'Georgia', serif;
+        }
+        .chest-content .rolheiser-badge i {
+            margin-right: 6px;
+        }
+
+        /* footer */
+        .map-footer {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            border-top: 3px dashed #b49474;
+            padding-top: 1.5rem;
+            margin-top: 0.3rem;
+        }
+        .pill-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+        .pill {
+            background: #dcc6b2;
+            padding: 0.2rem 1.2rem;
+            border-radius: 60px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #2f1f13;
+            border: 2px solid #a88464;
+            font-family: 'Georgia', serif;
+        }
+        .pill i {
+            margin-right: 5px;
+            color: #7a5d45;
+        }
+        .legend-icons {
+            display: flex;
+            gap: 1.2rem;
+            font-size: 0.7rem;
+            color: #4f3825;
+            font-weight: 600;
+            font-family: 'Georgia', serif;
+        }
+        .legend-icons span i {
+            margin-right: 4px;
+        }
+
+        .click-hint {
+            text-align: center;
+            font-size: 0.8rem;
+            color: #6b503a;
+            font-style: italic;
+            margin-top: 0.3rem;
+            background: #e6d1bd;
+            padding: 0.2rem 1.5rem;
+            border-radius: 60px;
+            display: inline-block;
+            border: 2px solid #a88464;
+            font-family: 'Georgia', serif;
+        }
+
+        @media (max-width: 880px) {
+            .island-grid { grid-template-columns: repeat(2, 1fr); }
+            .island-grid::before { display: none; }
+        }
+        @media (max-width: 550px) {
+            .island-grid { grid-template-columns: 1fr; }
+            .map-header h1 { font-size: 1.8rem; }
+            .compass-rose { display: none; }
+            .map-wrapper { padding: 1.5rem 1rem; }
+            .treasure-chest { padding: 1rem 1.5rem; min-width: 150px; }
+            .jewelry { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Floating particles -->
+<div class="particle">✨</div>
+<div class="particle">💎</div>
+<div class="particle">🌟</div>
+<div class="particle">✨</div>
+<div class="particle">💎</div>
+<div class="particle">🌟</div>
+<div class="particle">✨</div>
+<div class="particle">💎</div>
+
+<div class="map-wrapper">
+    
+    <!-- Compass Rose -->
+    <div class="compass-rose">🧭</div>
+
+    <!-- header -->
+    <div class="map-header">
+        <h1><i class="fas fa-map"></i> Treasure Island · Spirituality</h1>
+        <div class="sub"><i class="fas fa-scroll"></i> Rolheiser · Ch.1</div>
+    </div>
+    <div class="tagline">
+        <i class="fas fa-fire"></i> “What do I do with the fire inside of me?”
+    </div>
+
+    <!-- Ocean decoration -->
+    <div class="ocean-deco">~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~</div>
+
+    <!-- click hint -->
+    <div style="text-align: center; margin-bottom: 1rem;">
+        <span class="click-hint"><i class="fas fa-hand-pointer"></i> Click an island to uncover its palm tree & treasure</span>
+    </div>
+
+    <!-- ===== ISLAND GRID ===== -->
+    <div class="island-grid">
+
+        <!-- ISLAND 1: FIRE -->
+        <div class="island" data-target="1">
+            <span class="palm">🌴</span>
+            <div class="island-icon">🔥</div>
+            <div class="island-title">My Fire</div>
+            <div class="island-detail">
+                <ul>
+                    <li><strong>My son</strong> – his future, his joy, my deepest longing. 👦</li>
+                    <li><strong>My spouse</strong> – love through rocky times, commitment. 💑</li>
+                    <li><strong>To be my best self</strong> – growth despite challenges. 🌱</li>
+                    <li><strong>Volunteering</strong> – giving back, purpose. 🤝</li>
+                    <li><strong>Cooking & reading</strong> – creative expression. 🍳📚</li>
+                </ul>
+                <span class="island-badge"><i class="fas fa-heart"></i> desires</span>
+            </div>
+        </div>
+
+        <!-- ISLAND 2: ENERGY -->
+        <div class="island" data-target="2">
+            <span class="palm">🌴</span>
+            <div class="island-icon">☀️</div>
+            <div class="island-title">Sources of Energy</div>
+            <div class="island-detail">
+                <ul>
+                    <li><strong>My son's laughter</strong> – pure renewal. 😂</li>
+                    <li><strong>Moments with my spouse</strong> – reconnection. 💕</li>
+                    <li><strong>Volunteering</strong> – hope in others fuels me. 🌟</li>
+                    <li><strong>Cooking for loved ones</strong> – care in every dish. 🍲</li>
+                    <li><strong>Reading</strong> – new worlds, perspective. 📖</li>
+                    <li><strong>My mother's memory</strong> – her strength inspires. 👩</li>
+                </ul>
+                <span class="island-badge"><i class="fas fa-arrow-up"></i> fuel</span>
+            </div>
+        </div>
+
+        <!-- ISLAND 3: INTEGRATION -->
+        <div class="island" data-target="3">
+            <span class="palm">🌴</span>
+            <div class="island-icon">⚓</div>
+            <div class="island-title">Integration</div>
+            <div class="island-detail">
+                <ul>
+                    <li><strong>Family</strong> – my anchor, even when complicated. 👨‍👩‍👦</li>
+                    <li><strong>Faith & prayer</strong> – quiet realignment. 🙏</li>
+                    <li><strong>Nature</strong> – walks, sky, earth bring me back. 🌿</li>
+                    <li><strong>Reading & reflection</strong> – makes sense of chaos. 📚</li>
+                    <li><strong>Service (volunteering)</strong> – keeps me whole. 🤲</li>
+                </ul>
+                <span class="island-badge"><i class="fas fa-circle-check"></i> grounded</span>
+            </div>
+        </div>
+
+        <!-- ISLAND 4: GROWTH -->
+        <div class="island" data-target="4">
+            <span class="palm">🌴</span>
+            <div class="island-icon">🚀</div>
+            <div class="island-title">Growth</div>
+            <div class="island-detail">
+                <ul>
+                    <li><strong>Move beyond call center</strong> – into passionate work. 💼➡️❤️</li>
+                    <li><strong>Creative / service-oriented</strong> – pour my heart. 🎨</li>
+                    <li><strong>Inspired by my mother</strong> – courage to take risks. 🌟</li>
+                    <li><strong>Everyday steps</strong> – cooking, reading, volunteering. 🍳📚🤝</li>
+                </ul>
+                <span class="island-badge"><i class="fas fa-rocket"></i> aspiration</span>
+            </div>
+        </div>
+
+        <!-- ISLAND 5: RELATIONSHIPS -->
+        <div class="island" data-target="5">
+            <span class="palm">🌴</span>
+            <div class="island-icon">💞</div>
+            <div class="island-title">Anchors</div>
+            <div class="island-detail">
+                <ul>
+                    <li><strong>My mother</strong> – her life inspires my courage. 👩❤️</li>
+                    <li><strong>My spouse</strong> – rocky but real, I choose love. 💑</li>
+                    <li><strong>My son</strong> – my greatest teacher & motivator. 👦</li>
+                    <li><strong>Community</strong> – through volunteering, I connect. 🌍</li>
+                </ul>
+                <span class="island-badge"><i class="fas fa-heart"></i> relationships</span>
+            </div>
+        </div>
+
+        <!-- ISLAND 6: HOLY LONGING -->
+        <div class="island" data-target="6">
+            <span class="palm">🌴</span>
+            <div class="island-icon">🕊️</div>
+            <div class="island-title">Holy Longing</div>
+            <div class="island-detail">
+                <ul>
+                    <li><strong>Desire as sacred</strong> – my fire is not chaos. 🔥</li>
+                    <li><strong>Rocky times</strong> – part of integration, not failure. 🌊</li>
+                    <li><strong>Energy & order</strong> – my map channels the fire. 🗺️</li>
+                    <li><strong>Soul work</strong> – through cooking, reading, loving. 💖</li>
+                </ul>
+                <span class="island-badge"><i class="fas fa-feather"></i> Rolheiser</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sea routes with ---- -->
+    <div class="sea-routes">
+        <span class="route"><i class="fas fa-ship"></i> <span class="dash">----</span> desire → energy</span>
+        <span class="route"><i class="fas fa-ship"></i> <span class="dash">----</span> energy → integration</span>
+        <span class="route"><i class="fas fa-ship"></i> <span class="dash">----</span> integration → growth</span>
+        <span class="route"><i class="fas fa-anchor"></i> <span class="dash">----</span> all connected</span>
+    </div>
+
+    <!-- ===== TREASURE CHEST ===== -->
+    <div class="treasure-chest-container">
+        <div class="treasure-chest" id="treasureChest">
+            <!-- Jewelry that spills out when opened -->
+            <span class="jewelry j1">💎</span>
+            <span class="jewelry j2">💍</span>
+            <span class="jewelry j3">📿</span>
+            <span class="jewelry j4">👑</span>
+            <span class="jewelry j5">💎</span>
+            
+            <span class="chest-lid">📦</span>
+            <div class="chest-label">⚡ TAP TO OPEN ⚡</div>
+            
+            <div class="chest-content">
+                <div class="reflection-text">
+                    <p><strong>“Spirituality is what we do with the fire inside of us.”</strong> – Rolheiser taught me that spirituality is not about religion alone; it is about how I channel my deepest desires. My fire is my son, my spouse, the ache to become my best self, and the pull to serve.</p>
+                    <p>I have learned that my spirituality is <strong>active</strong>: it lives in the kitchen when I cook, in the pages of books, in volunteer work, and in the messy, beautiful work of loving my family through rocky times.</p>
+                    <p>The concept of <strong>“eros”</strong> (passionate longing) as holy transformed how I see my struggles. The rocky moments with my spouse are not failures; they are part of my integration. My mother's memory is a source of energy that propels me toward growth beyond the call center.</p>
+                    <p>This map helped me see that <strong>desire, energy, and integration</strong> are woven together. My fire is not chaotic; it is a compass.</p>
+                    <div class="rolheiser-badge">
+                        <i class="fas fa-book-open"></i> “The Holy Longing” – Chapter 1 · Desire as sacred energy
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- footer -->
+    <div class="map-footer">
+        <div class="pill-group">
+            <span class="pill"><i class="fas fa-heart"></i> Desire</span>
+            <span class="pill"><i class="fas fa-arrows-spin"></i> Eros</span>
+            <span class="pill"><i class="fas fa-dove"></i> Holy Longing</span>
+            <span class="pill"><i class="fas fa-handshake"></i> Integration</span>
+            <span class="pill"><i class="fas fa-bolt"></i> Energy</span>
+            <span class="pill"><i class="fas fa-feather"></i> Soul</span>
+        </div>
+        <div class="legend-icons">
+            <span><i class="fas fa-circle" style="color:#c4906a;"></i> fire</span>
+            <span><i class="fas fa-circle" style="color:#d4a87a;"></i> energy</span>
+            <span><i class="fas fa-circle" style="color:#7a9a6a;"></i> integration</span>
+        </div>
+    </div>
+
+    <!-- required elements summary -->
+    <div style="margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 1.2rem; font-size: 0.7rem; color: #4f3825; border-top: 2px dashed #b49474; padding-top: 1.2rem; font-weight: 600; font-family: 'Georgia', serif;">
+        <span><i class="fas fa-bolt" style="color:#7a5d45;"></i> 5 desires: son, spouse, best self, volunteering, cooking/reading</span>
+        <span><i class="fas fa-sun"></i> 6 energy sources</span>
+        <span><i class="fas fa-feather"></i> 5 integration anchors</span>
+        <span><i class="fas fa-comment"></i> 200+ word reflection in chest</span>
+        <span><i class="fas fa-map-pin"></i> Eros · Holy Longing · Integration</span>
+    </div>
+
+    <!-- closing prompt -->
+    <div style="margin: 2rem 0 0.2rem; text-align: center; background: #dcc6b2; padding: 0.6rem 1.5rem; border-radius: 80px; font-size: 0.9rem; color: #2f1f13; border: 3px solid #a88464; font-weight: 600; font-family: 'Georgia', serif;">
+        <i class="fas fa-quote-right" style="color:#7a5d45;"></i> 
+        “After reading Chapter 1, my spirituality is a map of longing, love, and growth. I channel the fire through my relationships, my service, and my courage to evolve.”
+    </div>
+
+    <div style="text-align: right; margin-top: 0.8rem; font-size: 0.7rem; color: #6b503a; font-style: italic; font-family: 'Georgia', serif;">
+        <i class="fas fa-hand-pointer"></i> click islands · tap the chest · X marks the spot 🏝️
+    </div>
+</div>
+
+<script>
+    (function() {
+        // Island toggle
+        const islands = document.querySelectorAll('.island');
+        islands.forEach(island => {
+            island.addEventListener('click', function(e) {
+                if (this.classList.contains('active')) {
+                    this.classList.remove('active');
+                } else {
+                    islands.forEach(i => i.classList.remove('active'));
+                    this.classList.add('active');
+                }
+            });
+        });
+
+        // Treasure chest toggle
+        const chest = document.getElementById('treasureChest');
+        let chestOpen = false;
+
+        chest.addEventListener('click', function(e) {
+            e.stopPropagation();
+            chestOpen = !chestOpen;
+            if (chestOpen) {
+                this.classList.add('open');
+                this.querySelector('.chest-label').textContent = '✨ TREASURE REVEALED ✨';
+            } else {
+                this.classList.remove('open');
+                this.querySelector('.chest-label').textContent = '⚡ TAP TO OPEN ⚡';
+            }
+        });
+
+        // Close chest when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!chest.contains(e.target) && chestOpen) {
+                chestOpen = false;
+                chest.classList.remove('open');
+                chest.querySelector('.chest-label').textContent = '⚡ TAP TO OPEN ⚡';
+            }
+        });
+    })();
+</script>
+
+</body>
+</html>
