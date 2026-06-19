@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🏝️ Glowing Sea · Spirituality Treasure Map</title>
+    <title>🏝️ Glowing Ocean · Spirituality Treasure Map</title>
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
@@ -28,7 +28,7 @@
             overflow-x: hidden;
         }
 
-        /* Glowing sea effect */
+        /* Glowing ocean effect */
         body::before {
             content: '';
             position: fixed;
@@ -37,9 +37,9 @@
             right: 0;
             bottom: 0;
             background: 
-                radial-gradient(ellipse at 20% 80%, rgba(0, 200, 255, 0.03) 0%, transparent 50%),
-                radial-gradient(ellipse at 80% 20%, rgba(0, 200, 255, 0.02) 0%, transparent 50%),
-                repeating-linear-gradient(0deg, rgba(0, 150, 255, 0.01) 0px, rgba(0, 150, 255, 0.01) 2px, transparent 2px, transparent 30px);
+                radial-gradient(ellipse at 20% 80%, rgba(0, 200, 255, 0.04) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(0, 200, 255, 0.03) 0%, transparent 50%),
+                repeating-linear-gradient(0deg, rgba(0, 150, 255, 0.015) 0px, rgba(0, 150, 255, 0.015) 2px, transparent 2px, transparent 30px);
             pointer-events: none;
             z-index: 0;
             animation: seaGlow 8s ease-in-out infinite alternate;
@@ -49,7 +49,7 @@
             100% { opacity: 1; }
         }
 
-        /* Floating particles */
+        /* Floating sea particles */
         .particle {
             position: fixed;
             font-size: 1.2rem;
@@ -80,7 +80,7 @@
             width: 100%;
             position: relative;
             z-index: 1;
-            background: linear-gradient(180deg, rgba(240, 230, 215, 0.92) 0%, rgba(220, 210, 190, 0.95) 100%);
+            background: linear-gradient(180deg, rgba(240, 230, 215, 0.88) 0%, rgba(220, 210, 190, 0.92) 100%);
             border-radius: 3rem 3rem 2rem 2rem;
             padding: 2.5rem 2rem 2rem;
             box-shadow: 
@@ -92,7 +92,7 @@
             backdrop-filter: blur(2px);
         }
 
-        /* Glowing border effect */
+        /* Glowing border */
         .map-wrapper::after {
             content: '';
             position: absolute;
@@ -196,36 +196,46 @@
             font-family: 'Georgia', serif;
         }
 
-        /* ===== ISLAND GRID with ---- connections ===== */
+        /* ===== ISLAND GRID with TRAIL ===== */
         .island-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 1rem;
-            margin: 1.8rem 0 1.5rem;
+            gap: 1.5rem;
+            margin: 1.8rem 0 0.5rem;
             position: relative;
+            padding: 1rem 0;
         }
 
-        /* Connection lines between islands */
-        .island-grid::before {
-            content: '----  ----  ----  ----  ----  ----  ----  ----  ----  ----  ----  ----  ----  ----  ----  ----';
+        /* Winding trail connecting islands */
+        .trail-path {
             position: absolute;
-            top: 50%;
+            top: 0;
             left: 0;
             right: 0;
-            transform: translateY(-50%);
-            font-size: 1.2rem;
-            color: #7a9a8a;
-            opacity: 0.15;
-            letter-spacing: 8px;
-            text-align: center;
+            bottom: 0;
             pointer-events: none;
-            white-space: nowrap;
-            overflow: hidden;
+            z-index: 0;
+        }
+        .trail-path svg {
+            width: 100%;
+            height: 100%;
+        }
+        .trail-path path {
+            stroke: #7a9a8a;
+            stroke-width: 3;
+            fill: none;
+            stroke-dasharray: 8, 8;
+            opacity: 0.25;
+            animation: trailPulse 4s ease-in-out infinite;
+        }
+        @keyframes trailPulse {
+            0%, 100% { opacity: 0.15; stroke-dashoffset: 0; }
+            50% { opacity: 0.35; stroke-dashoffset: 16; }
         }
 
         /* Each island */
         .island {
-            background: linear-gradient(145deg, rgba(244, 230, 216, 0.9), rgba(232, 218, 200, 0.9));
+            background: linear-gradient(145deg, rgba(244, 230, 216, 0.92), rgba(232, 218, 200, 0.92));
             border-radius: 3rem 3rem 2rem 0.8rem;
             padding: 1.5rem 1.2rem 1.6rem;
             border: 3px solid #a88464;
@@ -258,8 +268,19 @@
             pointer-events: none;
         }
         .island.active .palm {
-            opacity: 0.3;
+            opacity: 0.35;
             transform: scale(1) rotate(5deg);
+        }
+
+        /* Small sand detail */
+        .island::before {
+            content: '🏖️';
+            position: absolute;
+            bottom: 0.2rem;
+            left: 0.5rem;
+            font-size: 0.8rem;
+            opacity: 0.1;
+            pointer-events: none;
         }
 
         .island:hover {
@@ -360,13 +381,35 @@
             background: #7a5d45;
         }
 
-        /* Sea routes with ---- */
+        /* Trail markers between islands */
+        .trail-marker {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #4a7a8a;
+            opacity: 0.15;
+            grid-column: span 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            letter-spacing: 4px;
+            font-family: 'Georgia', serif;
+            pointer-events: none;
+        }
+        .trail-marker .arrow {
+            animation: arrowPulse 2s ease-in-out infinite;
+        }
+        @keyframes arrowPulse {
+            0%, 100% { transform: translateX(0); opacity: 0.15; }
+            50% { transform: translateX(8px); opacity: 0.35; }
+        }
+
+        /* Sea routes */
         .sea-routes {
             display: flex;
             justify-content: center;
             gap: 1.5rem;
             flex-wrap: wrap;
-            margin: 0.2rem 0 0.6rem;
+            margin: 0.5rem 0 0.6rem;
             font-size: 0.8rem;
             color: #4f3825;
             font-weight: 600;
@@ -387,7 +430,7 @@
         }
         .route .dash {
             letter-spacing: 3px;
-            color: #7a9a8a;
+            color: #4a7a8a;
         }
 
         /* ===== TREASURE CHEST ===== */
@@ -478,10 +521,10 @@
         }
 
         .chest-content .reflection-text {
-            background: rgba(60, 40, 30, 0.15);
+            background: rgba(60, 40, 30, 0.12);
             border-radius: 1.5rem;
             padding: 1.2rem 1.5rem;
-            border: 2px solid rgba(196, 168, 138, 0.3);
+            border: 2px solid rgba(196, 168, 138, 0.2);
             font-size: 0.9rem;
             line-height: 1.7;
             color: #2f1f13;
@@ -566,7 +609,7 @@
 
         @media (max-width: 880px) {
             .island-grid { grid-template-columns: repeat(2, 1fr); }
-            .island-grid::before { display: none; }
+            .trail-path { display: none; }
         }
         @media (max-width: 550px) {
             .island-grid { grid-template-columns: 1fr; }
@@ -580,7 +623,7 @@
 </head>
 <body>
 
-<!-- Floating particles -->
+<!-- Floating sea particles -->
 <div class="particle">✨</div>
 <div class="particle">💎</div>
 <div class="particle">🌟</div>
@@ -605,15 +648,28 @@
     </div>
 
     <!-- Ocean decoration -->
-    <div class="ocean-deco">~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~</div>
+    <div class="ocean-deco">🌊 ~ 🌊 ~ 🌊 ~ 🌊 ~ 🌊 ~ 🌊 ~ 🌊 ~ 🌊</div>
 
     <!-- click hint -->
     <div style="text-align: center; margin-bottom: 1rem;">
-        <span class="click-hint"><i class="fas fa-hand-pointer"></i> Click an island to uncover its palm tree & treasure</span>
+        <span class="click-hint"><i class="fas fa-hand-pointer"></i> Tap an island to reveal its palm tree & treasure</span>
     </div>
 
-    <!-- ===== ISLAND GRID ===== -->
-    <div class="island-grid">
+    <!-- ===== ISLAND GRID with TRAIL ===== -->
+    <div class="island-grid" id="islandGrid">
+
+        <!-- Trail SVG overlay -->
+        <div class="trail-path">
+            <svg viewBox="0 0 900 400" preserveAspectRatio="none">
+                <path d="M 150 50 Q 250 100 350 50 Q 450 0 550 50 Q 650 100 750 50" />
+                <path d="M 150 50 Q 250 150 350 200 Q 450 250 550 200 Q 650 150 750 200" />
+                <path d="M 150 350 Q 250 300 350 350 Q 450 400 550 350 Q 650 300 750 350" />
+                <!-- connecting vertical trails -->
+                <path d="M 150 50 L 150 350" />
+                <path d="M 750 50 L 750 350" />
+                <path d="M 450 50 L 450 350" />
+            </svg>
+        </div>
 
         <!-- ISLAND 1: FIRE -->
         <div class="island" data-target="1">
@@ -716,12 +772,12 @@
         </div>
     </div>
 
-    <!-- Sea routes with ---- -->
+    <!-- Sea routes -->
     <div class="sea-routes">
-        <span class="route"><i class="fas fa-ship"></i> <span class="dash">----</span> desire → energy</span>
-        <span class="route"><i class="fas fa-ship"></i> <span class="dash">----</span> energy → integration</span>
-        <span class="route"><i class="fas fa-ship"></i> <span class="dash">----</span> integration → growth</span>
-        <span class="route"><i class="fas fa-anchor"></i> <span class="dash">----</span> all connected</span>
+        <span class="route"><i class="fas fa-ship"></i> <span class="dash">~~~~</span> desire → energy</span>
+        <span class="route"><i class="fas fa-ship"></i> <span class="dash">~~~~</span> energy → integration</span>
+        <span class="route"><i class="fas fa-ship"></i> <span class="dash">~~~~</span> integration → growth</span>
+        <span class="route"><i class="fas fa-anchor"></i> <span class="dash">~~~~</span> all connected</span>
     </div>
 
     <!-- ===== TREASURE CHEST ===== -->
@@ -784,13 +840,13 @@
     </div>
 
     <div style="text-align: right; margin-top: 0.8rem; font-size: 0.7rem; color: #6b503a; font-style: italic; font-family: 'Georgia', serif;">
-        <i class="fas fa-hand-pointer"></i> click islands · tap the chest · X marks the spot 🏝️
+        <i class="fas fa-hand-pointer"></i> tap islands · tap the chest · X marks the spot 🏝️
     </div>
 </div>
 
 <script>
     (function() {
-        // Island toggle
+        // Island toggle - tap to reveal palm tree and info
         const islands = document.querySelectorAll('.island');
         islands.forEach(island => {
             island.addEventListener('click', function(e) {
